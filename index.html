@@ -1,77 +1,216 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Social Groups</title>
+  <title>Premium Groups Directory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f0f2f5;
-      margin: 0;
-      padding: 0;
+    :root {
+      --primary: #6366f1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --wa: #25D366;
+      --tg: #0088cc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body { background-color: var(--bg); color: var(--text-main); line-height: 1.5; }
+
+    /* Premium Header */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      padding: 40px 20px;
       text-align: center;
-    }
-    header {
-      background: #1877f2;
       color: white;
-      padding: 30px 20px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
-    h1 { margin: 0; font-size: 24px; }
-    p.sub { margin-top: 8px; font-size: 14px; opacity: 0.9; }
-    .container { padding: 20px; }
+    .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+    .hero p { font-size: 15px; color: #cbd5e1; max-width: 400px; margin: 0 auto 20px; }
+
+    /* Search Bar */
+    .search-container { position: relative; max-width: 500px; margin: -25px auto 30px; padding: 0 20px; z-index: 10; }
+    .search-container input {
+      width: 100%; padding: 16px 20px 16px 50px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); outline: none; transition: 0.3s;
+    }
+    .search-container input:focus { border-color: var(--primary); box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15); }
+    .search-container i { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 18px; }
+
+    /* Grid Layout */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px 40px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    /* Professional Card */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; transition: all 0.3s ease; display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-color: #cbd5e1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+    .icon-wrapper { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .icon-wa { background: rgba(37, 211, 102, 0.1); color: var(--wa); }
+    .icon-tg { background: rgba(0, 136, 204, 0.1); color: var(--tg); }
     
-    .group-card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 15px 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    .group-card h2 { color: #333; font-size: 18px; margin: 0 0 10px; }
-    .group-card p { font-size: 14px; color: #666; margin-bottom: 15px; }
+    .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .verified { color: var(--primary); font-size: 16px; }
+    .card p.desc { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; flex-grow: 1; }
+
+    .tags { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tag { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--primary); background: rgba(99, 102, 241, 0.1); padding: 6px 12px; border-radius: 8px; font-weight: 600;}
+
+    .join-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; color: white; transition: 0.3s; }
+    .btn-wa { background: var(--wa); }
+    .btn-tg { background: var(--tg); }
+
+    /* ================= FORM DESIGN ================= */
+    .form-section { margin-top: 50px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .form-section h2 { text-align: center; font-size: 24px; margin-bottom: 10px; color: var(--primary); }
+    .form-section p.sub { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 25px; }
     
-    .btn {
-      display: block;
-      background: #25D366; /* WhatsApp Green */
-      color: white;
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: bold;
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; color: #333; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; outline: none; transition: 0.3s;
     }
-    .btn.telegram { background: #0088cc; }
-    .btn.facebook { background: #1877f2; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+    
+    .submit-btn {
+      width: 100%; padding: 14px; background: var(--primary); color: white; border: none;
+      border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 10px;
+    }
+    .submit-btn:hover { background: #4f46e5; }
+
+    #no-result { text-align: center; padding: 50px 20px; color: var(--text-muted); display: none; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Social Media Groups</h1>
-    <p class="sub">Join our best communities</p>
-  </header>
 
-  <div class="container">
-    <!-- گروپ 1 -->
-    <div class="group-card">
-      <h2>WhatsApp Group 1</h2>
-      <p>یہاں آپ کے گروپ کی تفصیل ہوگی</p>
-      <a href="لنک_یہاں_ڈالیں" class="btn" target="_blank">Join WhatsApp Group</a>
-    </div>
-
-    <!-- گروپ 2 -->
-    <div class="group-card">
-      <h2>Telegram Channel</h2>
-      <p>یہاں ٹیلی گرام چینل کی تفصیل ہوگی</p>
-      <a href="لنک_یہاں_ڈالیں" class="btn telegram" target="_blank">Join Telegram</a>
-    </div>
-
-    <!-- گروپ 3 -->
-    <div class="group-card">
-      <h2>Facebook Group</h2>
-      <p>یہاں فیس بک گروپ کی تفصیل ہوگی</p>
-      <a href="لنک_یہاں_ڈالیں" class="btn facebook" target="_blank">Join Facebook Group</a>
-    </div>
+  <!-- Hero Header -->
+  <div class="hero">
+    <h1>Discover Premium Groups</h1>
+    <p>Join the most active and verified communities.</p>
   </div>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Search by group name or tags..." onkeyup="filterGroups()">
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="grid" id="groups-grid">
+
+      <!-- Card 1 -->
+      <div class="card group-item">
+        <div class="card-top">
+          <div class="icon-wrapper icon-wa"><i class="fa-brands fa-whatsapp"></i></div>
+        </div>
+        <h2>Matric Study Group <i class="fa-solid fa-circle-check verified"></i></h2>
+        <p class="desc">A highly active group for Matric students to share notes and prepare for board exams.</p>
+        
+        <!-- Tags Area -->
+        <div class="tags">
+          <span class="tag">Study</span>
+          <span class="tag">Matric</span>
+          <span class="tag">Urdu</span>
+        </div>
+
+        <a href="https://chat.whatsapp.com/your-link" target="_blank" class="join-btn btn-wa">Join WhatsApp Group <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card group-item">
+        <div class="card-top">
+          <div class="icon-wrapper icon-tg"><i class="fa-brands fa-telegram"></i></div>
+        </div>
+        <h2>Daily Jobs Alert <i class="fa-solid fa-circle-check verified"></i></h2>
+        <p class="desc">Get daily updates on the latest government and private jobs. Direct application links provided.</p>
+        
+        <!-- Tags Area -->
+        <div class="tags">
+          <span class="tag">Jobs</span>
+          <span class="tag">Career</span>
+          <span class="tag">Hiring</span>
+        </div>
+
+        <a href="https://t.me/your-link" target="_blank" class="join-btn btn-tg">Join Telegram Channel <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+
+    <!-- No Result -->
+    <div id="no-result">
+      <h3>No groups found</h3>
+    </div>
+
+    <!-- ================= ADD GROUP FORM ================= -->
+    <div class="form-section">
+      <h2>Add Your Group</h2>
+      <p class="sub">Fill the form below to submit your group for listing.</p>
+      
+      <!-- ⚠️ اپنی ای میل یہاں ڈالیں -->
+      <form action="https://formsubmit.co/your-email@example.com" method="POST">
+        
+        <div class="form-group">
+          <label>Group Name</label>
+          <input type="text" name="Group_Name" placeholder="e.g. Matric Study Group" required>
+        </div>
+
+        <div class="form-group">
+          <label>Group Link</label>
+          <input type="url" name="Group_Link" placeholder="https://chat.whatsapp.com/..." required>
+        </div>
+
+        <!-- Category removed, only Tags now -->
+        <div class="form-group">
+          <label>Tags (Comma separated)</label>
+          <input type="text" name="Tags" placeholder="e.g. Study, Matric, Notes" required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="Description" rows="3" placeholder="Write a short description about your group..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Group</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Search Script -->
+  <script>
+    function filterGroups() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let cards = document.getElementsByClassName('group-item');
+      let hasResult = false;
+
+      for (let i = 0; i < cards.length; i++) {
+        // اب یہ سرچ باکس نام، تفصیل اور ٹیگز سب میں تلاش کرے گا
+        let text = cards[i].innerText.toLowerCase();
+        if (text.includes(input)) {
+          cards[i].style.display = "flex";
+          hasResult = true;
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+      document.getElementById('no-result').style.display = hasResult ? "none" : "block";
+    }
+  </script>
+
 </body>
 </html>
